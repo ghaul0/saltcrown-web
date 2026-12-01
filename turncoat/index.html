@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Turncoat · prototype</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b090c; overflow: hidden; touch-action: none; }
+  #c { width: 100vw; height: 100vh; height: 100dvh; display: block; outline: none; }
+  #load { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+          color: #e8dcc4; font: 600 15px/1.4 Georgia, serif; letter-spacing: .08em; }
+  #load h1 { margin: 0; font-size: 44px; color: #f2cc73; letter-spacing: .12em; }
+  #bar { width: min(70vw, 360px); height: 6px; background: #2a1a17; border-radius: 3px; overflow: hidden; }
+  #fill { height: 100%; width: 0; background: #d9653f; transition: width .2s; }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1"></canvas>
+<div id="load"><h1>TURNCOAT</h1><div>Whatever kills you, you become.</div><div id="bar"><div id="fill"></div></div></div>
+<script src="Build/Web.loader.js"></script>
+<script>
+  const canvas = document.getElementById("c");
+  createUnityInstance(canvas, {
+    dataUrl: "Build/Web.data.unityweb",
+    frameworkUrl: "Build/Web.framework.js.unityweb",
+    codeUrl: "Build/Web.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "ghaul",
+    productName: "Turncoat",
+    productVersion: "2026.12.01-0020",
+  }, p => { document.getElementById("fill").style.width = (p * 100) + "%"; })
+  .then(() => { document.getElementById("load").remove(); })
+  .catch(e => { document.getElementById("load").innerHTML = "<div>Could not start: " + e + "</div>"; });
+</script>
+</body>
+</html>
